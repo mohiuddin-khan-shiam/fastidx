@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new query operator, ranking model, or indexing feature for fastidx
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What search or indexing use case would this improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Outline the CLI flags, index format impact, or C++ API design.
+    validations:
+      required: true

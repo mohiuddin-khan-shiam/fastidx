@@ -1,0 +1,7 @@
+Database Compaction Notes
+===========================
+
+Log-structured merge (LSM) trees trade background compaction I/O for fast
+sequential write throughput. Bloom filters reduce unnecessary disk reads
+during point lookups, while block cache eviction keeps hot index pages in
+memory. Legacy full-table scans should be avoided on high-cardinality keys.

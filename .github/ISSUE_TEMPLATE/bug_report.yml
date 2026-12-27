@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a search ranking bug, crash, or index corruption issue in fastidx
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the expected vs actual indexing or search behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps
+      placeholder: "fastidx index examples/docs -o out.idx && fastidx search out.idx \"inverted index\""
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Compiler & OS
+      placeholder: "g++ 13.2.0, Linux x86_64 / Windows MinGW-W64"
+    validations:
+      required: true
