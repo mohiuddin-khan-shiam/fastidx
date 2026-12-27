@@ -20,7 +20,8 @@ constexpr std::uint32_t kMaxStringBytes = 16u * 1024u * 1024u;
 std::string lower_ascii(std::string_view s) {
     std::string out;
     out.reserve(s.size());
-    for (unsigned char c : s) {
+    for (char ch : s) {
+        const auto c = static_cast<unsigned char>(ch);
         if (c >= 'A' && c <= 'Z') {
             out.push_back(static_cast<char>(c + ('a' - 'A')));
         } else {
@@ -152,7 +153,8 @@ std::string collapse_whitespace(std::string_view s) {
     std::string out;
     out.reserve(s.size());
     bool in_ws = false;
-    for (unsigned char c : s) {
+    for (char ch : s) {
+        const auto c = static_cast<unsigned char>(ch);
         if (c == '\r' || c == '\n' || c == '\t' || c == ' ') {
             if (!in_ws && !out.empty()) {
                 out.push_back(' ');

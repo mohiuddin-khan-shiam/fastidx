@@ -10,7 +10,8 @@ namespace {
 std::string upper_copy(std::string_view s) {
     std::string out;
     out.reserve(s.size());
-    for (unsigned char c : s) {
+    for (char ch : s) {
+        const auto c = static_cast<unsigned char>(ch);
         if (c >= 'a' && c <= 'z') {
             out.push_back(static_cast<char>(c - ('a' - 'A')));
         } else {

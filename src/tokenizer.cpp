@@ -114,7 +114,8 @@ std::string Tokenizer::stem(std::string_view lower_word) {
 std::string Tokenizer::normalize_term(std::string_view raw) const {
     std::string lower;
     lower.reserve(raw.size());
-    for (unsigned char c : raw) {
+    for (char ch : raw) {
+        const auto c = static_cast<unsigned char>(ch);
         if (is_ascii_alnum(c)) {
             lower.push_back(ascii_lower(c));
         }
