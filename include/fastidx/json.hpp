@@ -11,7 +11,8 @@ inline std::string json_escape(std::string_view input) {
     std::string out;
     out.reserve(input.size() + 2);
     out.push_back('"');
-    for (unsigned char c : input) {
+    for (char ch : input) {
+        const auto c = static_cast<unsigned char>(ch);
         switch (c) {
             case '"':
                 out.append("\\\"");
